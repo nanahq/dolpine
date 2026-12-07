@@ -37,6 +37,16 @@
             "comment": "Kitchen card-payment return: the web checkout confirms it"
           },
           {
+            "/": "/riders",
+            "exclude": true,
+            "comment": "Rider recruitment: web only"
+          },
+          {
+            "/": "/riders/*",
+            "exclude": true,
+            "comment": "Rider recruitment: web only"
+          },
+          {
             "/": "/*",
             "comment": "Match all other paths"
           }

@@ -34,6 +34,18 @@
             "exclude": true
           },
           {
+            "/": "/k/*/order",
+            "exclude": true
+          },
+          {
+            "/": "/riders",
+            "exclude": true
+          },
+          {
+            "/": "/riders/*",
+            "exclude": true
+          },
+          {
             "/": "*"
           }
         ]

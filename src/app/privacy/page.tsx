@@ -151,7 +151,7 @@ const Page = () => {
                     <li>
                         <strong>With service providers</strong> who work on our behalf: payment
                         processing (Paystack, Flutterwave), maps and address search (Google Maps
-                        Platform), push notifications (OneSignal), hosting and storage (Amazon Web
+                        Platform), push notifications (Google Firebase Cloud Messaging, Apple Push Notification service), hosting and storage (Amazon Web
                         Services, DigitalOcean, Supabase), analytics (Amplitude), and email, SMS and
                         WhatsApp messages (Resend, Customer.io, Twilio, WhatsApp). They may only use
                         your information to provide their service to us.
