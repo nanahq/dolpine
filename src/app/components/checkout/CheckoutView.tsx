@@ -158,7 +158,7 @@ export function CheckoutView({ constants }: { constants: ApiAppConstants }) {
   const missing = {
     phone: !session,
     name: needsName && name.trim().split(/\s+/).length < 2,
-    email: needsEmail && !isValidEmail(email),
+    email: needsEmail && email.trim() !== '' && !isValidEmail(email),
     address: !address,
     landmark: !!address?.approximate && landmark.trim().length < 3,
   };
@@ -200,7 +200,7 @@ export function CheckoutView({ constants }: { constants: ApiAppConstants }) {
     try {
       const { placed, session: next } = await placeOrder({
         session,
-        profile: { email: needsEmail ? email.trim() : undefined, fullName: needsName ? name.trim() : undefined },
+        profile: { email: needsEmail && email.trim() ? email.trim() : undefined, fullName: needsName ? name.trim() : undefined },
         cart,
         price,
         address,

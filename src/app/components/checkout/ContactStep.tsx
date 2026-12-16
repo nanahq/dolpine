@@ -161,12 +161,12 @@ export function ContactStep({ session, onSession, name, setName, email, setEmail
         </span>
       ) : (
         <div className="v-field">
-          <label className="v-label" htmlFor="co-email">Email address</label>
+          <label className="v-label" htmlFor="co-email">Email address (optional)</label>
           <input id="co-email" type="email" autoComplete="email" className={`v-input${errors.email ? ' is-error' : ''}`} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
           {errors.email ? (
-            <span className="v-err">Enter a valid email address — the payment provider sends your receipt there.</span>
+            <span className="v-err">That email doesn’t look right. Fix it or leave it empty.</span>
           ) : (
-            <span style={{ fontSize: 13, color: 'var(--subtle)' }}>For your payment receipt.</span>
+            <span style={{ fontSize: 13, color: 'var(--subtle)' }}>Add one if you want a payment receipt.</span>
           )}
         </div>
       )}
