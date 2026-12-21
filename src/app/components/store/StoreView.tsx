@@ -6,7 +6,6 @@ import type { StoreMenu } from '@/lib/shop/catalog';
 import { Chevron, NanaIcon } from '../site/NanaIcon';
 import { StoreArt } from '../shop/StoreCard';
 import { MenuRow } from '../shop/MenuRow';
-import { GuaranteeStrip } from '../shop/GuaranteeStrip';
 import { useShop } from '../shop/ShopProvider';
 
 type Props = { store: StoreMenu; hours: string; openLabel: string };
@@ -93,7 +92,6 @@ export function StoreView({ store, hours, openLabel }: Props) {
               This store is closed right now. You can browse the menu, but ordering opens when they do.
             </p>
           )}
-          <GuaranteeStrip style={{ maxWidth: 640 }} />
         </div>
       </div>
 

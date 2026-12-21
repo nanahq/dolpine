@@ -17,7 +17,7 @@ export interface ShopMerchant {
   isErrand: boolean;
   isOpen: boolean;
   minimumOrder: number;
-  chargeConfig: Record<string, { type: "percentage" | "flat"; value: number }>;
+  chargeConfig: Record<string, { type: "percentage" | "flat" | "per_item"; value: number }>;
   address: {
     id: string;
     line1: string;
@@ -134,7 +134,7 @@ export function toShopMerchant(m: ApiMerchant): ShopMerchant {
   const a = m.address;
   const chargeConfig: ShopMerchant["chargeConfig"] = {};
   for (const [k, v] of Object.entries(m.charge_config ?? {})) {
-    const rule = typeof v === "object" ? { type: v.type === "flat" ? ("flat" as const) : ("percentage" as const), value: num(v.value) } : { type: "percentage" as const, value: num(v) };
+    const rule = typeof v === "object" ? { type: v.type === "flat" || v.type === "per_item" ? v.type : ("percentage" as const), value: num(v.value) } : { type: "percentage" as const, value: num(v) };
     if (rule.value > 0) chargeConfig[k] = rule;
   }
   return {

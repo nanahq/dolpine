@@ -2,42 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { StoreCard } from '@/lib/shop/catalog';
 import { WELCOME_CODE } from '@/lib/site';
-import { NanaIcon } from '../site/NanaIcon';
 import { StoreArt } from '../shop/StoreCard';
-
-export function GuaranteeBand() {
-  return (
-    <section className="v-wrap" style={{ paddingTop: 'clamp(20px,3vw,32px)' }}>
-      <div
-        className="v-reveal"
-        style={{ borderRadius: 'clamp(24px,3vw,36px)', background: 'var(--green)', padding: 'clamp(24px,4vw,48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'clamp(20px,4vw,48px)', flexWrap: 'wrap' }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px,3vw,32px)', flexWrap: 'wrap', minWidth: 0 }}>
-          <div className="v-reveal-pop" style={{ width: 'clamp(72px,9vw,112px)', height: 'clamp(72px,9vw,112px)', borderRadius: 999, background: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <NanaIcon name="IconsansBoldTimer" size={44} style={{ color: 'var(--yellow)' }} />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.1em', textTransform: 'uppercase', color: '#fff' }}>On-time guarantee</span>
-            <span className="v-display" style={{ fontSize: 'clamp(48px,7vw,104px)', color: '#fff' }}>
-              Late? You
-              <br />
-              don’t pay.
-            </span>
-          </div>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 400 }}>
-          <span style={{ fontSize: 'clamp(16px,1.5vw,18px)', lineHeight: 1.5, color: '#fff' }}>
-            We show your delivery time before you order. If we miss it, the order is on us.
-          </span>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <Link href="/marketplace" className="v-btn v-btn--yellow">Order now</Link>
-            <Link href="/terms" style={{ fontSize: 14, fontWeight: 600, color: '#fff', textDecoration: 'underline' }}>Terms apply</Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function WordSlide() {
   return (

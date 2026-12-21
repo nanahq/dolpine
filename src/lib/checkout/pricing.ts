@@ -27,6 +27,7 @@ export interface Breakdown {
 
 export function priceOrder(input: {
   subtotal: number;
+  itemCount: number;
   merchant: ShopMerchant;
   /** Raw fee from the quote endpoint, before the platform multiplier; null until there's an address. */
   quotedFee: number | null;
@@ -42,7 +43,9 @@ export function priceOrder(input: {
   const charges = Object.entries(merchant.chargeConfig).map(([label, rule]) =>
     rule.type === "flat"
       ? { label, amount: rule.value }
-      : { label: `${label} (${rule.value}%)`, amount: subtotal * (rule.value / 100) },
+      : rule.type === "per_item"
+        ? { label, amount: rule.value * input.itemCount }
+        : { label: `${label} (${rule.value}%)`, amount: subtotal * (rule.value / 100) },
   );
 
   const delivery =

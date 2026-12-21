@@ -4,7 +4,6 @@ import React from 'react';
 import { formatNaira } from '@/lib/format';
 import type { Breakdown } from '@/lib/checkout/pricing';
 import { lineUnitPrice, type Cart } from '@/lib/shop/cart';
-import { GuaranteeStrip } from '../shop/GuaranteeStrip';
 import type { PayMethod } from './PaymentStep';
 
 type Props = {
@@ -46,7 +45,6 @@ export function OrderSummary({ cart, price, method, placing, blocker, error, onP
         <span style={{ fontSize: 18, fontWeight: 600 }}>Total</span>
         <span className="v-num" style={{ fontSize: 28, fontWeight: 600, letterSpacing: '-.02em' }}>{total == null ? '—' : formatNaira(total)}</span>
       </div>
-      <GuaranteeStrip style={{ padding: '12px 14px' }} />
       <button type="button" className="v-btn v-btn--blue v-btn--xl v-btn--block" onClick={onPlace} disabled={placing || !!blocker}>
         {placing ? (
           <>

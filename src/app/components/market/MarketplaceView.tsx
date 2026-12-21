@@ -8,7 +8,6 @@ import type { StoreCard as StoreCardData, StoreMenu } from '@/lib/shop/catalog';
 import { NanaIcon } from '../site/NanaIcon';
 import { StoreCard } from '../shop/StoreCard';
 import { ProductTile } from '../shop/ProductTile';
-import { GuaranteeStrip } from '../shop/GuaranteeStrip';
 import { useShop } from '../shop/ShopProvider';
 import { AppBanner } from './AppBanner';
 import { CATEGORIES, CategoryRail, type CatFilter } from './CategoryRail';
@@ -128,7 +127,6 @@ export function MarketplaceView({ stores, minDeliveryFee }: Props) {
 
       <div className="v-wrap" style={{ paddingTop: 'clamp(20px,3vw,32px)', paddingBottom: 140, display: 'flex', flexDirection: 'column', gap: 'clamp(28px,4vw,44px)' }}>
         <AppBanner />
-        <GuaranteeStrip style={{ animation: 'nRise .6s .05s both' }} />
         <h1 className="v-display v-rise" style={{ fontSize: 'clamp(40px,6.4vw,96px)', color: 'var(--ink)' }}>
           What are we
           <br />

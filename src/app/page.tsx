@@ -5,7 +5,6 @@ import { toStoreCard } from '../lib/shop/catalog';
 import { HeroSearch } from './components/home/HeroSearch';
 import {
   FirstOrderPromo,
-  GuaranteeBand,
   HowItWorks,
   LovedAroundTown,
   PartnerCards,
@@ -52,7 +51,6 @@ export default async function HomePage() {
     <>
       <JsonLd data={SITE_LD} />
       <HeroSearch />
-      <GuaranteeBand />
       <ServicesGrid />
       <WordSlide />
       <HowItWorks />

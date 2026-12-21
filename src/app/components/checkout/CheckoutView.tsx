@@ -10,6 +10,7 @@ import { loadSession, saveSession, savePendingCard, type WebSession } from '@/li
 import { formatNaira } from '@/lib/format';
 import { isValidEmail } from '@/lib/phone';
 import type { DeliveryAddress } from '@/lib/shop/address';
+import { cartCount } from '@/lib/shop/cart';
 import { readJson, writeJson } from '@/lib/storage';
 import { track } from '@/lib/analytics';
 import { useShop } from '../shop/ShopProvider';
@@ -137,7 +138,7 @@ export function CheckoutView({ constants }: { constants: ApiAppConstants }) {
     );
   }
 
-  const price = priceOrder({ subtotal, merchant, quotedFee: quote?.fee ?? null, constants, coupon });
+  const price = priceOrder({ subtotal, itemCount: cartCount(cart), merchant, quotedFee: quote?.fee ?? null, constants, coupon });
   const maxKm = constants.max_delivery_distance_km;
   const tooFar = quote != null && quote.distance > maxKm;
 
